@@ -1,0 +1,43 @@
+name: examples
+on:
+  pull_request:
+  push:
+    branches: [main]
+# This runs the code in a pull request, so it gets no secrets and a token that can only read.
+permissions:
+  contents: read
+jobs:
+  adapter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: examples/signed-requests, test: signed-requests }
+          - { folder: examples/custom-endpoint, test: custom-endpoint }
+          - { folder: examples/custom-streaming, test: custom-streaming }
+          - { folder: examples/oauth-device-code, test: oauth-device-code }
+          - { folder: examples/model-discovery, test: model-discovery }
+          - { folder: examples/url-templates, test: url-templates }
+          - { folder: examples/local-server, test: local-server }
+          - { folder: examples/router-fallback, test: router-fallback }
+          - { folder: examples/mock-echo, test: mock-echo }
+          - { folder: "official/workers-ai official/google-ai-studio official/huggingface-endpoints official/runpod-serverless", test: official }
+    name: ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun test ./test/${{ matrix.test }}.test.ts
+      - run: bun scripts/pack.mjs ${{ matrix.folder }}
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bunx tsc -p tsconfig.json

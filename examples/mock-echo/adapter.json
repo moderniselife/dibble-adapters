@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "example-mock-echo",
+  "name": "Example: mock and echo",
+  "description": "Offline models that echo, call tools on request or follow a script. For testing.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "category": "local",
+  "fields": [{ "key": "script", "label": "Script for the \"scripted\" model (JSON)", "optional": true }],
+  "auth": { "kind": "none" },
+  "permissions": ["no network"]
+}

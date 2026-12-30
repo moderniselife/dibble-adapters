@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "example-model-discovery",
+  "name": "Example: model discovery",
+  "description": "Reads a paged model catalogue, maps the provider's own fields to capabilities and caches it.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "protocol": "openai",
+  "baseURL": "https://api.example.com/v1",
+  "auth": { "kind": "key" },
+  "permissions": ["network: api.example.com"]
+}

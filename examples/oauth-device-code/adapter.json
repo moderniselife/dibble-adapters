@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "example-oauth-device-code",
+  "name": "Example: OAuth device sign-in",
+  "description": "Sign in with a device code; short-lived access tokens are renewed from the saved refresh token.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "protocol": "openai",
+  "baseURL": "https://api.example.com/v1",
+  "auth": { "kind": "key", "label": "Refresh token (run login.ts to get one)" },
+  "permissions": ["network: api.example.com", "network: auth.example.com"]
+}

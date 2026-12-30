@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "example-custom-endpoint",
+  "name": "Example: custom endpoint",
+  "description": "A transport for an API with its own paths, request shape, answer shape and stream.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "auth": { "kind": "key" },
+  "baseURL": "https://api.example.com",
+  "permissions": ["network: api.example.com"]
+}

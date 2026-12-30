@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "example-local-server",
+  "name": "Example: local server launcher",
+  "description": "Starts a model server on this computer when a chat needs it, and stops it when idle.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "category": "local",
+  "protocol": "openai",
+  "baseURL": "http://127.0.0.1:{port}/v1",
+  "fields": [
+    { "key": "program", "label": "Server program", "placeholder": "llama-server", "default": "llama-server" },
+    { "key": "model", "label": "Model file", "placeholder": "/path/to/model.gguf" },
+    { "key": "port", "label": "Port", "default": "8080" },
+    { "key": "idle", "label": "Minutes idle before stopping", "default": "10" }
+  ],
+  "auth": { "kind": "none" },
+  "permissions": ["starts the server program you name", "network: this computer only"]
+}

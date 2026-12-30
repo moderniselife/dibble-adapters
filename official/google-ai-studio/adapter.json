@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "google-ai-studio",
+  "name": "Google AI Studio (Gemini)",
+  "description": "Gemini models with a Google AI Studio API key.",
+  "version": "1.0.0",
+  "publisher": "Mojo Layers",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "words": "google gemini ai studio",
+  "keyURL": "https://aistudio.google.com/apikey",
+  "protocol": "openai",
+  "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "auth": { "kind": "key" },
+  "permissions": ["network: generativelanguage.googleapis.com"]
+}

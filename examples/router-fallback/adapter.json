@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "example-router-fallback",
+  "name": "Example: router with failover",
+  "description": "One provider that sends each model to several upstreams, moving on when one fails.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "auth": { "kind": "key", "optional": true, "label": "Keys, as primary=...,backup=..." },
+  "permissions": ["network: api.primary.example", "network: api.backup.example"]
+}

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "runpod-serverless",
+  "name": "Runpod Serverless (vLLM)",
+  "description": "Your own vLLM worker on Runpod Serverless.",
+  "version": "1.0.0",
+  "publisher": "Mojo Layers",
+  "logo": "logo.svg",
+  "category": "cloud",
+  "words": "runpod serverless vllm endpoint",
+  "keyURL": "https://console.runpod.io/user/credentials",
+  "protocol": "openai",
+  "baseURL": "https://api.runpod.ai/v2/{endpoint}/openai/v1",
+  "fields": [{ "key": "endpoint", "label": "Endpoint ID", "placeholder": "from the endpoint's page" }],
+  "auth": { "kind": "key", "label": "Runpod API key" },
+  "models": { "kind": "endpoint" },
+  "defaults": { "tools": true }
+}

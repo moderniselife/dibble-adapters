@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "huggingface-endpoints",
+  "name": "Hugging Face Inference Endpoints",
+  "description": "A model on your own dedicated Hugging Face endpoint.",
+  "version": "1.0.0",
+  "publisher": "Mojo Layers",
+  "logo": "logo.svg",
+  "category": "cloud",
+  "words": "hugging face hf inference endpoints dedicated tgi vllm",
+  "keyURL": "https://huggingface.co/settings/tokens",
+  "protocol": "openai",
+  "baseURL": "https://{endpoint}.{region}.{cloud}.endpoints.huggingface.cloud/v1",
+  "fields": [
+    { "key": "endpoint", "label": "Endpoint ID", "placeholder": "the first part of the endpoint's address" },
+    { "key": "region", "label": "Region", "placeholder": "us-east-1", "default": "us-east-1" },
+    { "key": "cloud", "label": "Cloud", "placeholder": "aws", "default": "aws" }
+  ],
+  "auth": { "kind": "key", "label": "Hugging Face token" },
+  "models": { "kind": "typed" }
+}

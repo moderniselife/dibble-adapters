@@ -10,10 +10,48 @@ merged and the index is signed, it shows up in Dibble under Settings > Models > 
 | `adapters/<id>/` | A provider described in data: `adapter.json` and `logo.svg`. No code. |
 | `entries/<id>.json` | A code adapter someone publishes elsewhere (or in `code/`): where it is, its version and the digest it must have. |
 | `code/<id>/` | Source of code adapters kept in this repository. |
-| `examples/` | A code adapter to copy. |
+| `official/<id>/` | Adapters Mojo Layers maintains. The index names them in `official`. |
+| `examples/` | Adapters to copy, one for each thing an adapter can do. |
 | `builtin/` | The adapters Dibble ships with, for reference. Changing them happens in Dibble. |
 | `sdk/types.ts` | What a code adapter exports. |
 | `index/` | The file Dibble reads, and its signature. Built and signed by the maintainer. |
+
+## Examples
+
+| Folder | Shows |
+| --- | --- |
+| `examples/custom-endpoint` | An API that isn't OpenAI's: own paths, request, answer and stream, with tool calls. |
+| `examples/custom-streaming` | Server-sent events with the provider's own names, reasoning, and cancellation. |
+| `examples/oauth-device-code` | Device-code sign-in and renewing access tokens. |
+| `examples/model-discovery` | A paged model list, the provider's fields mapped to capabilities, caching. |
+| `examples/url-templates` | No code: region, project and deployment in the address, extra headers. |
+| `examples/local-server` | Starting a local model server on demand and stopping it when idle. |
+| `examples/router-fallback` | One provider over several upstreams, with failover. |
+| `examples/mock-echo` | Offline models for testing, and helpers for adapter authors' tests. |
+| `examples/signed-requests` | Signing each request and listing models your own way. |
+
+Test everything (tests, type check, packing into `dist/`, checks):
+
+```sh
+bun install
+bun run test
+```
+
+One thing to know when writing code: a packed adapter may import Node's modules only if the packed file keeps the
+`node:` prefix, which Dibble's packer currently drops. Use Bun's own calls (`Bun.spawn`, `Bun.serve`) and web
+standards.
+
+## Official adapters
+
+| Adapter | What |
+| --- | --- |
+| `official/workers-ai` | Cloudflare Workers AI. |
+| `official/google-ai-studio` | Gemini with a Google AI Studio key. |
+| `official/huggingface-endpoints` | Your own dedicated Hugging Face Inference Endpoint. |
+| `official/runpod-serverless` | Your own vLLM worker on Runpod Serverless. |
+
+A change to an official code adapter needs a new version and a new entry: commit and push the folder, then run
+`bun scripts/official.mjs <that commit>` and commit `entries/`.
 
 ## Add a provider (data only)
 
@@ -106,6 +144,8 @@ bun scripts/build.mjs                                            # writes index/
 node scripts/sign.mjs sign <key file> index/index.json           # on the computer that holds the key
 node scripts/sign.mjs verify <public key> index/index.json
 ```
+
+Sign the file exactly as committed (LF line endings).
 
 Then copy `index/index.json` and `index/index.json.sig` into Dibble's `packages/dibble/reach/site/providers/` and merge:
 Dibble reads `https://dibble.mojolayers.com/providers/index.json`. It refuses a file whose signature doesn't match, or

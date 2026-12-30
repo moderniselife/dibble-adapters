@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "workers-ai",
+  "name": "Cloudflare Workers AI",
+  "description": "Text models on Cloudflare's network, billed to your Cloudflare account.",
+  "version": "1.0.0",
+  "publisher": "Mojo Layers",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "category": "cloud",
+  "words": "cloudflare workers ai",
+  "keyURL": "https://dash.cloudflare.com/profile/api-tokens",
+  "protocol": "openai",
+  "baseURL": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1",
+  "fields": [{ "key": "account", "label": "Account ID", "placeholder": "32 letters and numbers, from the dashboard" }],
+  "auth": { "kind": "key", "label": "API token with Workers AI Read" },
+  "permissions": ["network: api.cloudflare.com"]
+}

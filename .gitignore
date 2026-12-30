@@ -2,3 +2,4 @@ node_modules/
 *.dpa
 *.key
 .keys/
+dist/

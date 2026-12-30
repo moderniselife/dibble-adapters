@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "example-custom-streaming",
+  "name": "Example: custom streaming",
+  "description": "A transport for server-sent events with the provider's own event names, with cancellation.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "auth": { "kind": "key" },
+  "baseURL": "https://api.example.com",
+  "models": { "kind": "static", "list": [{ "id": "story-1", "context": 128000, "tools": true }] },
+  "permissions": ["network: api.example.com"]
+}

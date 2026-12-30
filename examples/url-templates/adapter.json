@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "example-url-templates",
+  "name": "Example: URL templates",
+  "description": "Region, project and deployment in the address, a key header and a required version header.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "cloud",
+  "protocol": "openai",
+  "baseURL": "https://{region}-inference.example.com/v1/projects/{project}/deployments/{deployment}",
+  "fields": [
+    { "key": "region", "label": "Region", "placeholder": "eu-west-1", "default": "us-east-1" },
+    { "key": "project", "label": "Project id", "placeholder": "my-project" },
+    { "key": "deployment", "label": "Deployment name", "placeholder": "my-deployment" }
+  ],
+  "auth": { "kind": "header", "header": "api-key" },
+  "headers": { "x-api-version": "2026-10-01" },
+  "models": { "kind": "typed" },
+  "test": "/models"
+}
