@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "example-signed-requests",
+  "name": "Example: signed requests",
+  "description": "A code adapter that lists models itself and signs every request with a timestamp.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "entry": "adapter.ts",
+  "protocol": "openai",
+  "baseURL": "https://api.example.com/v1",
+  "auth": { "kind": "key", "label": "API secret" },
+  "permissions": ["network: api.example.com"]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "lmstudio",
+  "name": "LM Studio",
+  "description": "Models you run in LM Studio.",
+  "category": "local",
+  "words": "local",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "lmstudio"
+  },
+  "logo": "logo.svg"
+}

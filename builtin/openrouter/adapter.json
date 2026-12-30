@@ -1,0 +1,17 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "description": "Hundreds of models with one key.",
+  "category": "api",
+  "keyURL": "https://openrouter.ai/keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "openrouter"
+  },
+  "test": "https://openrouter.ai/api/v1/key",
+  "logo": "logo.svg"
+}

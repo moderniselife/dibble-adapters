@@ -1,0 +1,19 @@
+{
+  "id": "bonsai",
+  "name": "Onrig (Bonsai gateway)",
+  "description": "Your own gateway, on your computer or a friend's.",
+  "category": "local",
+  "words": "bonsai onrig gateway local",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "bonsai"
+  },
+  "logo": "logo.svg"
+}

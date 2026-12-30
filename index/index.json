@@ -1,0 +1,165 @@
+{
+  "serial": 1,
+  "adapters": [
+    {
+      "id": "arliai",
+      "name": "Arli AI",
+      "description": "Open models on a flat-rate plan.",
+      "category": "api",
+      "keyURL": "https://www.arliai.com",
+      "protocol": "openai",
+      "baseURL": "https://api.arliai.com/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint"
+      },
+      "logo": {
+        "mark": "AA",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#a16207\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">Ar</text></svg>\n"
+    },
+    {
+      "id": "avian",
+      "name": "Avian",
+      "description": "Open models through Avian's API.",
+      "category": "api",
+      "keyURL": "https://avian.io",
+      "protocol": "openai",
+      "baseURL": "https://api.avian.io/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint",
+        "mapping": {
+          "output": "max_output",
+          "name": "display_name"
+        }
+      },
+      "logo": {
+        "mark": "Av",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#0369a1\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">Av</text></svg>\n"
+    },
+    {
+      "id": "featherless",
+      "name": "Featherless",
+      "description": "Open models from Hugging Face, served on demand.",
+      "category": "api",
+      "keyURL": "https://featherless.ai",
+      "protocol": "openai",
+      "baseURL": "https://api.featherless.ai/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint",
+        "mapping": {
+          "tools": "features.tool_use"
+        }
+      },
+      "logo": {
+        "mark": "Fe",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#4f46e5\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">Fe</text></svg>\n"
+    },
+    {
+      "id": "hyperbolic",
+      "name": "Hyperbolic",
+      "description": "Open models on Hyperbolic's inference service.",
+      "category": "api",
+      "keyURL": "https://app.hyperbolic.xyz",
+      "protocol": "openai",
+      "baseURL": "https://api.hyperbolic.xyz/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint"
+      },
+      "logo": {
+        "mark": "Hy",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#7c3aed\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">Hy</text></svg>\n"
+    },
+    {
+      "id": "infermatic",
+      "name": "Infermatic",
+      "description": "Open models on a monthly plan (TotalGPT).",
+      "category": "api",
+      "keyURL": "https://infermatic.ai",
+      "protocol": "openai",
+      "baseURL": "https://api.totalgpt.ai/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint"
+      },
+      "logo": {
+        "mark": "In",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#b91c1c\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">In</text></svg>\n"
+    },
+    {
+      "id": "parasail",
+      "name": "Parasail",
+      "description": "Open models on Parasail's serverless endpoints.",
+      "category": "api",
+      "keyURL": "https://www.parasail.io",
+      "protocol": "openai",
+      "baseURL": "https://api.parasail.io/v1",
+      "auth": {
+        "kind": "key"
+      },
+      "models": {
+        "kind": "endpoint"
+      },
+      "logo": {
+        "mark": "Pa",
+        "color": "#64748b"
+      },
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"16\" fill=\"#0f766e\"/><text x=\"32\" y=\"33\" font-family=\"-apple-system, Segoe UI, Roboto, sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#ffffff\">Pa</text></svg>\n"
+    }
+  ],
+  "code": [],
+  "builtin": [
+    "anthropic",
+    "anthropic-compatible",
+    "azure-openai",
+    "bedrock",
+    "bedrock-mantle",
+    "bonsai",
+    "cerebras",
+    "cloud-gpu-packet",
+    "cloud-gpu-runpod",
+    "cloud-gpu-vast",
+    "deepinfra",
+    "deepseek",
+    "fireworks-ai",
+    "foundry",
+    "gateway",
+    "groq",
+    "llamacpp",
+    "lmstudio",
+    "mistral",
+    "ollama",
+    "openai",
+    "openai-compatible",
+    "opencode",
+    "opencode-go",
+    "openrouter",
+    "sglang",
+    "togetherai",
+    "vertex",
+    "vllm",
+    "xai"
+  ]
+}

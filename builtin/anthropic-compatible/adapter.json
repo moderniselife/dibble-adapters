@@ -1,0 +1,24 @@
+{
+  "id": "anthropic-compatible",
+  "name": "Any Anthropic-compatible API",
+  "description": "Any provider or proxy that speaks Anthropic's Messages API.",
+  "category": "api",
+  "words": "custom generic other proxy claude",
+  "protocol": "anthropic",
+  "baseURL": "{address}",
+  "fields": [
+    {
+      "key": "address",
+      "label": "Address",
+      "placeholder": "https://api.example.com/v1"
+    }
+  ],
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "logo": "logo.svg"
+}

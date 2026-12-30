@@ -1,0 +1,19 @@
+{
+  "id": "gateway",
+  "name": "Organisation gateway",
+  "description": "Your organisation's gateway, with its own sign-in.",
+  "category": "gateway",
+  "words": "litellm portkey oauth oidc sso",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "gateway"
+  },
+  "logo": "logo.svg"
+}

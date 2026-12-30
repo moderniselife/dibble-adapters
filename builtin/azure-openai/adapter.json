@@ -1,0 +1,25 @@
+{
+  "id": "azure-openai",
+  "name": "Azure OpenAI",
+  "description": "Models deployed in your Azure OpenAI resource.",
+  "category": "cloud",
+  "words": "microsoft foundry gpt",
+  "protocol": "openai",
+  "baseURL": "https://{resource}.openai.azure.com/openai/v1",
+  "fields": [
+    {
+      "key": "resource",
+      "label": "Resource name",
+      "placeholder": "my-resource"
+    }
+  ],
+  "auth": {
+    "kind": "header",
+    "header": "api-key"
+  },
+  "models": {
+    "kind": "typed"
+  },
+  "test": "/models",
+  "logo": "logo.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "avian",
+  "name": "Avian",
+  "description": "Open models through Avian's API.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.avian.io/v1",
+  "keyURL": "https://avian.io",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint",
+    "mapping": {
+      "output": "max_output",
+      "name": "display_name"
+    }
+  }
+}

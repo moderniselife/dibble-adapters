@@ -1,0 +1,17 @@
+{
+  "id": "cerebras",
+  "name": "Cerebras",
+  "description": "Open models on wafer-scale chips.",
+  "category": "api",
+  "keyURL": "https://cloud.cerebras.ai",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "cerebras"
+  },
+  "test": "https://api.cerebras.ai/v1/models",
+  "logo": "logo.svg"
+}

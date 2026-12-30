@@ -1,0 +1,19 @@
+{
+  "id": "bedrock",
+  "name": "Amazon Bedrock",
+  "description": "Claude and other models in your AWS account.",
+  "category": "cloud",
+  "words": "aws amazon",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "bedrock"
+  },
+  "logo": "logo.svg"
+}

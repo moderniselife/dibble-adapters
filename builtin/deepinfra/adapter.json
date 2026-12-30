@@ -1,0 +1,17 @@
+{
+  "id": "deepinfra",
+  "name": "DeepInfra",
+  "description": "Open models at low prices.",
+  "category": "api",
+  "keyURL": "https://deepinfra.com/dash/api_keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "deepinfra"
+  },
+  "test": "https://api.deepinfra.com/v1/openai/models",
+  "logo": "logo.svg"
+}

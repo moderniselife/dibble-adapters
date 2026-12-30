@@ -1,0 +1,18 @@
+{
+  "id": "cloud-gpu-packet",
+  "name": "Packet.ai (cloud GPU)",
+  "description": "A model on a GPU you rent, started on demand and stopped when idle.",
+  "category": "gpu",
+  "words": "cloud gpu rent vllm sglang",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "cloudgpu",
+    "provider": "packet"
+  },
+  "logo": "logo.svg"
+}

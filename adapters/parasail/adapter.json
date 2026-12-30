@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "parasail",
+  "name": "Parasail",
+  "description": "Open models on Parasail's serverless endpoints.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.parasail.io/v1",
+  "keyURL": "https://www.parasail.io",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint"
+  }
+}

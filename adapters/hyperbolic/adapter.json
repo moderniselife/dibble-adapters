@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "hyperbolic",
+  "name": "Hyperbolic",
+  "description": "Open models on Hyperbolic's inference service.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.hyperbolic.xyz/v1",
+  "keyURL": "https://app.hyperbolic.xyz",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint"
+  }
+}

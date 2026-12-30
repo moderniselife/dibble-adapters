@@ -1,0 +1,17 @@
+{
+  "id": "togetherai",
+  "name": "Together AI",
+  "description": "Open models hosted by Together.",
+  "category": "api",
+  "keyURL": "https://api.together.ai/settings/api-keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "togetherai"
+  },
+  "test": "https://api.together.xyz/v1/models",
+  "logo": "logo.svg"
+}

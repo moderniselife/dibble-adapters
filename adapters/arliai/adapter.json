@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "arliai",
+  "name": "Arli AI",
+  "description": "Open models on a flat-rate plan.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.arliai.com/v1",
+  "keyURL": "https://www.arliai.com",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "openai-compatible",
+  "name": "Any OpenAI-compatible API",
+  "description": "Any provider or proxy that speaks OpenAI's API: give its address and key.",
+  "category": "api",
+  "words": "custom generic other proxy litellm",
+  "protocol": "openai",
+  "baseURL": "{address}",
+  "fields": [
+    {
+      "key": "address",
+      "label": "Address",
+      "placeholder": "https://api.example.com/v1"
+    }
+  ],
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "logo": "logo.svg"
+}

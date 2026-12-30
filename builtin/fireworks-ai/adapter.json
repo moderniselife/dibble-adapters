@@ -1,0 +1,17 @@
+{
+  "id": "fireworks-ai",
+  "name": "Fireworks",
+  "description": "Open models served fast.",
+  "category": "api",
+  "keyURL": "https://fireworks.ai/account/api-keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "fireworks-ai"
+  },
+  "test": "https://api.fireworks.ai/inference/v1/models",
+  "logo": "logo.svg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "llamacpp",
+  "name": "llama.cpp",
+  "description": "A llama-server you run yourself.",
+  "category": "local",
+  "words": "local llama",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "llamacpp"
+  },
+  "logo": "logo.svg"
+}

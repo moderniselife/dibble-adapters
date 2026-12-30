@@ -1,0 +1,19 @@
+{
+  "id": "opencode-go",
+  "name": "OpenCode Go",
+  "description": "OpenCode's monthly plan for open coding models.",
+  "category": "api",
+  "words": "opencode",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "opencode-go"
+  },
+  "logo": "logo.svg"
+}

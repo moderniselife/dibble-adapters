@@ -1,0 +1,17 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "description": "Claude through Anthropic's own API.",
+  "category": "api",
+  "keyURL": "https://console.anthropic.com/settings/keys",
+  "protocol": "anthropic",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "anthropic"
+  },
+  "test": "https://api.anthropic.com/v1/models",
+  "logo": "logo.svg"
+}

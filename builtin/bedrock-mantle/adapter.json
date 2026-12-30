@@ -1,0 +1,19 @@
+{
+  "id": "bedrock-mantle",
+  "name": "Bedrock Mantle",
+  "description": "Claude on AWS through the Messages API.",
+  "category": "cloud",
+  "words": "aws amazon",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "bedrock-mantle"
+  },
+  "logo": "logo.svg"
+}

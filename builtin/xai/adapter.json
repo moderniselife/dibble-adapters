@@ -1,0 +1,17 @@
+{
+  "id": "xai",
+  "name": "xAI",
+  "description": "Grok models through xAI's API.",
+  "category": "api",
+  "keyURL": "https://console.x.ai",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "xai"
+  },
+  "test": "https://api.x.ai/v1/models",
+  "logo": "logo.svg"
+}

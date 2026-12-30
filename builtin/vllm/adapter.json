@@ -1,0 +1,28 @@
+{
+  "id": "vllm",
+  "name": "vLLM",
+  "description": "A vLLM server you or someone you trust runs.",
+  "category": "local",
+  "words": "self-hosted openai compatible",
+  "protocol": "openai",
+  "baseURL": "{address}",
+  "fields": [
+    {
+      "key": "address",
+      "label": "Address",
+      "placeholder": "http://127.0.0.1:8000/v1",
+      "default": "http://127.0.0.1:8000/v1"
+    }
+  ],
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint",
+    "mapping": {
+      "context": "max_model_len"
+    }
+  },
+  "logo": "logo.svg"
+}

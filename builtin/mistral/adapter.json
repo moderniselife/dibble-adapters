@@ -1,0 +1,17 @@
+{
+  "id": "mistral",
+  "name": "Mistral",
+  "description": "Mistral's own API.",
+  "category": "api",
+  "keyURL": "https://console.mistral.ai/api-keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "mistral"
+  },
+  "test": "https://api.mistral.ai/v1/models",
+  "logo": "logo.svg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "opencode",
+  "name": "OpenCode Zen",
+  "description": "OpenCode's hosted models. Free ones without a key.",
+  "category": "api",
+  "words": "free opencode",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "opencode"
+  },
+  "logo": "logo.svg"
+}

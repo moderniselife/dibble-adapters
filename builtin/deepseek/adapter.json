@@ -1,0 +1,17 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "description": "DeepSeek's own API.",
+  "category": "api",
+  "keyURL": "https://platform.deepseek.com/api_keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "deepseek"
+  },
+  "test": "https://api.deepseek.com/models",
+  "logo": "logo.svg"
+}

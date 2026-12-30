@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "infermatic",
+  "name": "Infermatic",
+  "description": "Open models on a monthly plan (TotalGPT).",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.totalgpt.ai/v1",
+  "keyURL": "https://infermatic.ai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint"
+  }
+}

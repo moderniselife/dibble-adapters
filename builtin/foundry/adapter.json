@@ -1,0 +1,19 @@
+{
+  "id": "foundry",
+  "name": "Azure AI Foundry",
+  "description": "Claude in your Azure AI Foundry resource.",
+  "category": "cloud",
+  "words": "azure microsoft claude",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "foundry"
+  },
+  "logo": "logo.svg"
+}

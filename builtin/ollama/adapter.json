@@ -1,0 +1,19 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "description": "Models you run with Ollama.",
+  "category": "local",
+  "words": "local",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "ollama"
+  },
+  "logo": "logo.svg"
+}

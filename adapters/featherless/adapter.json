@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "featherless",
+  "name": "Featherless",
+  "description": "Open models from Hugging Face, served on demand.",
+  "version": "1.0.0",
+  "publisher": "Dibble",
+  "logo": "logo.svg",
+  "category": "api",
+  "protocol": "openai",
+  "baseURL": "https://api.featherless.ai/v1",
+  "keyURL": "https://featherless.ai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "endpoint",
+    "mapping": {
+      "tools": "features.tool_use"
+    }
+  }
+}

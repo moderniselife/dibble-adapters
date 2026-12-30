@@ -1,0 +1,19 @@
+{
+  "id": "vertex",
+  "name": "Vertex AI",
+  "description": "Claude and Gemini in your Google Cloud project.",
+  "category": "cloud",
+  "words": "google gcp gemini",
+  "auth": {
+    "kind": "key",
+    "optional": true
+  },
+  "models": {
+    "kind": "endpoint"
+  },
+  "setup": {
+    "page": "connections",
+    "kind": "vertex"
+  },
+  "logo": "logo.svg"
+}

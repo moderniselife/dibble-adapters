@@ -1,0 +1,17 @@
+{
+  "id": "groq",
+  "name": "Groq",
+  "description": "Open models on Groq's own chips.",
+  "category": "api",
+  "keyURL": "https://console.groq.com/keys",
+  "protocol": "openai",
+  "auth": {
+    "kind": "key"
+  },
+  "models": {
+    "kind": "catalogue",
+    "provider": "groq"
+  },
+  "test": "https://api.groq.com/openai/v1/models",
+  "logo": "logo.svg"
+}
