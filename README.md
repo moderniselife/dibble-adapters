@@ -37,9 +37,7 @@ bun install
 bun run test
 ```
 
-One thing to know when writing code: a packed adapter may import Node's modules only if the packed file keeps the
-`node:` prefix, which Dibble's packer currently drops. Use Bun's own calls (`Bun.spawn`, `Bun.serve`) and web
-standards.
+A code adapter can import Node's and Bun's own modules (`node:crypto` and so on). Anything else has to be in its folder.
 
 ## Official adapters
 

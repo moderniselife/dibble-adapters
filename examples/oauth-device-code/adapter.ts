@@ -17,17 +17,27 @@ export async function accessToken(context: AdapterContext, now = Date.now()) {
   if (s.access && now < s.until - EARLY) return s.access
   // one refresh at a time: two at once can void each other's tokens
   return (s.pending ??= refresh(s.refreshToken, context.fetch)
-    .then((tokens) => {
+    .then(async (tokens) => {
       s.access = tokens.access_token
       s.until = now + (tokens.expires_in ?? 3600) * 1000
       if (tokens.refresh_token && tokens.refresh_token !== s.refreshToken) {
         s.refreshToken = tokens.refresh_token
-        // Dibble gives adapters no way to save a key, so a replaced refresh token lasts until Dibble restarts.
-        context.log("the sign-in service replaced the refresh token; you may have to sign in again after a restart")
+        // Sealed over the old one, so it is still there after a restart. The saved key is then this new token, so
+        // the session answers to it too.
+        sessions.set(s.refreshToken, s)
+        await save(context, s.refreshToken)
       }
       return tokens.access_token
     })
     .finally(() => (s.pending = undefined)))
+}
+
+async function save(context: AdapterContext, refreshToken: string) {
+  const lost = "you may have to sign in again after a restart"
+  // (Dibble before 0.9.37 has no saveKey)
+  if (!context.saveKey) return context.log(`the sign-in service replaced the refresh token and this Dibble can't save it: ${lost}`)
+  // Not saved: the access token just got is still good, so the request goes on.
+  await context.saveKey(refreshToken).catch((e: Error) => context.log(`the new refresh token wasn't saved (${e.message}): ${lost}`))
 }
 
 export const forget = () => sessions.clear()
@@ -41,7 +51,8 @@ export default {
   },
   async request(request, context) {
     // OpenCode put the saved key (the refresh token) in this header. It must not reach the API, even when renewing
-    // fails: a request() that throws has the request sent as it was, so the failure is handled here.
+    // fails. Dibble 0.9.37 sends nothing when request() throws; earlier ones sent the request as it was, so the
+    // failure is handled here.
     const { authorization: _saved, ...headers } = request.headers
     try {
       return { headers: { ...headers, authorization: `Bearer ${await accessToken(context)}` } }

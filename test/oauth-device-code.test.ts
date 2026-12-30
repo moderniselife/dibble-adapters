@@ -33,6 +33,35 @@ test("one renewal at a time, kept until it is nearly out, then renewed with the 
   expect(logs.join()).not.toContain("refresh-1")
 })
 
+test("a replaced refresh token is saved, and the session carries on under it", async () => {
+  let n = 0
+  const saved: string[] = []
+  const { context, seen } = mockContext({ [TOKEN]: () => Response.json({ access_token: `access-${++n}`, refresh_token: `refresh-${n}`, expires_in: 600 }) })
+  context.saveKey = async (key: string) => {
+    saved.push(key)
+    context.key = key
+  }
+  expect(await accessToken(context, 0)).toBe("access-1")
+  // the next request reads the new key: same session, no second renewal
+  expect(await accessToken(context, 1000)).toBe("access-1")
+  expect([saved, seen.length]).toEqual([["refresh-1"], 1])
+  // after a restart, the saved token is the one used
+  forget()
+  await accessToken(context, 0)
+  expect(new URLSearchParams(seen[1]!.body).get("refresh_token")).toBe("refresh-1")
+  expect(saved).toEqual(["refresh-1", "refresh-2"])
+})
+
+test("a save that fails doesn't stop the request", async () => {
+  const { context, logs } = mockContext({ [TOKEN]: Response.json({ access_token: "access", refresh_token: "newer" }) })
+  context.saveKey = async () => {
+    throw new Error("disk full")
+  }
+  expect(await accessToken(context, 0)).toBe("access")
+  expect(logs.join()).toContain("disk full")
+  expect(logs.join()).not.toContain("newer")
+})
+
 test("the saved refresh token never reaches the API, even when renewing fails", async () => {
   const request = { url: "https://api.example.com/v1/chat/completions", method: "POST", headers: { authorization: "Bearer test-key", "content-type": "application/json" } }
   const good = mockContext({ [TOKEN]: Response.json({ access_token: "access" }) })

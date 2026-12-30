@@ -11,6 +11,9 @@ export type AdapterContext = {
   baseURL?: string
   fetch: typeof fetch
   log: (message: string) => void
+  // Replaces this provider's saved key, sealed in the vault (a sign-in's new refresh token, say). No other
+  // provider's, and only one that already has a key. `key` above is the new one from then on. Dibble 0.9.37 on.
+  saveKey?: (key: string) => Promise<void>
 }
 
 export type AdapterModel = {

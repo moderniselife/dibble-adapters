@@ -1,6 +1,6 @@
 // Generated from Dibble's adapter checks (adapter-sdk/scripts/export-public.ts). Don't edit here.
 // @bun
-// ../models/src/adapters.ts
+// ../wt-sdkfix/packages/dibble/models/src/adapters.ts
 function codeEntryProblem(entry) {
   if (!isRecord(entry))
     return "it isn't an object";
@@ -254,7 +254,7 @@ function remoteProblem(entry) {
     return "its test must be a path under its own address";
   return;
 }
-// ../models/src/index-file.ts
+// ../wt-sdkfix/packages/dibble/models/src/index-file.ts
 var MAX_INDEX_BYTES = 512 * 1024;
 function parseIndex(bytes, lowest = 0) {
   let data;
@@ -281,9 +281,11 @@ function parseIndex(bytes, lowest = 0) {
   });
   const adapters = keep(data.adapters, remoteProblem);
   const code = keep(Array.isArray(data.code) ? data.code : [], codeEntryProblem);
-  return { serial: data.serial, adapters, code, skipped };
+  const listed = new Set([...adapters, ...code].map((e) => e.id));
+  const official = (Array.isArray(data.official) ? data.official : []).filter((id) => typeof id === "string" && listed.has(id));
+  return { serial: data.serial, adapters, code, official, skipped };
 }
-// src/manifest.ts
+// ../wt-sdkfix/packages/dibble/adapter-sdk/src/manifest.ts
 var KEYS = ["format", "id", "name", "description", "version", "publisher", "logo", "entry", "dibble", "permissions", "category", "words", "keyURL", "protocol", "baseURL", "fields", "auth", "models", "defaults", "headers", "compatibility", "test"];
 var DATA = ["id", "name", "description", "category", "words", "keyURL", "protocol", "baseURL", "fields", "auth", "models", "defaults", "headers", "compatibility", "test"];
 var text = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(v);
@@ -357,9 +359,10 @@ function manifestProblem(value, dibbleVersion) {
     return "one of its fields isn't understood";
   return;
 }
-// src/package.ts
+// ../wt-sdkfix/packages/dibble/adapter-sdk/src/package.ts
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from "crypto";
 import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "fs";
+import { isBuiltin } from "module";
 import path from "path";
 
 
@@ -1258,7 +1261,7 @@ function unzipSync(data, opts) {
   return files;
 }
 
-// src/package.ts
+// ../wt-sdkfix/packages/dibble/adapter-sdk/src/package.ts
 var MAX_PACKAGE = 5 * 1024 * 1024;
 var MAX_UNPACKED = 20 * 1024 * 1024;
 var MAX_FILES = 200;
@@ -1327,6 +1330,7 @@ function unzip(bytes) {
   return new Map(Object.entries(unpacked));
 }
 var OWN = /^(\.\.?\/|node:|bun:)|^bun$/;
+var ours = (name) => OWN.test(name) || isBuiltin(name);
 function importProblem(files) {
   for (const [name, bytes] of files) {
     if (!/\.(js|mjs|ts)$/.test(name) || name.endsWith(".d.ts"))
@@ -1337,7 +1341,7 @@ function importProblem(files) {
     } catch {
       return `${name} isn't code that can be read`;
     }
-    const outside = imports.find((i) => !OWN.test(i.path));
+    const outside = imports.find((i) => !ours(i.path));
     if (outside)
       return `${name} imports "${outside.path}", which isn't in the package. Build it into one file with dibble adapter pack.`;
   }
@@ -1426,7 +1430,7 @@ async function pack(dir, options = {}) {
     throw new Error("The package is over 5 MB.");
   return { bytes, digest, name: `${m.id}-${m.version}.dpa` };
 }
-// src/source.ts
+// ../wt-sdkfix/packages/dibble/adapter-sdk/src/source.ts
 import { createHash as createHash2 } from "crypto";
 import { execFile } from "child_process";
 import { existsSync, mkdtempSync, rmSync, statSync, readFileSync as readFileSync2 } from "fs";

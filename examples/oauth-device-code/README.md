@@ -9,8 +9,8 @@ A provider with no API keys, only OAuth.
 The adapter gets access tokens with it, keeps them in memory, renews them a minute early (one renewal at a time) and
 puts them on each request.
 
-Limit: an adapter can read its saved key but cannot write it. If your sign-in service replaces the refresh token on
-every use, the new one is kept in memory only and you have to sign in again after Dibble restarts. Turn rotation off
-for this client if you can.
+If your sign-in service replaces the refresh token on every use, the adapter saves the new one over the old with
+`context.saveKey`, so you stay signed in after a restart. That needs Dibble 0.9.37 or later; on an earlier one the new
+token is kept in memory only.
 
 Test: `bun test test/oauth-device-code.test.ts`
